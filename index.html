@@ -1,0 +1,1736 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NutriLife - Your complete nutrition, calorie calculation, healthy food discovery, and weekly meal planning platform." />
+  <title>NutriLife – Eat Healthy, Live Better | Nutrition & Meal Planning</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 Free Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- NutriLife Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-locked">
+
+  <!-- =========================================================================
+       Sticky Navigation Bar
+       ========================================================================= -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="#" class="nav-brand" data-view-target="home">
+        <div class="brand-icon">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+        <span>Nutri<span class="brand-accent">Life</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-view-target="home"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="#" class="nav-link" data-view-target="foods"><i class="fa-solid fa-apple-whole"></i> Foods</a></li>
+        <li><a href="#" class="nav-link" data-view-target="nutrition-facts"><i class="fa-solid fa-circle-info"></i> Nutrition Facts</a></li>
+        <li><a href="#" class="nav-link" data-view-target="meal-planner"><i class="fa-solid fa-calendar-days"></i> Meal Planner</a></li>
+        <li><a href="#" class="nav-link" data-view-target="calculator"><i class="fa-solid fa-calculator"></i> Calorie Calculator</a></li>
+        <li><a href="#" class="nav-link" data-view-target="recipes"><i class="fa-solid fa-bowl-food"></i> Recipes</a></li>
+        <li><a href="#" class="nav-link" data-view-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-view-target="diary"><i class="fa-solid fa-book-open"></i> Diary</a></li>
+        <li><a href="#" class="nav-link" data-view-target="compare"><i class="fa-solid fa-scale-balanced"></i> Compare</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn" title="Toggle Light / Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Login Page Shortcut -->
+        <button class="btn btn-secondary btn-sm" id="nav-login-btn" data-view-target="login" title="Mobile Login & Account">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </button>
+
+        <!-- User Profile Pill -->
+        <button class="user-btn" id="nav-user-btn" title="User Profile">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80" alt="User Avatar" class="user-avatar-mini" id="nav-user-avatar" />
+          <span id="nav-user-name">Sign In</span>
+        </button>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li><a href="#" class="mobile-nav-link active" data-view-target="home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="foods"><i class="fa-solid fa-apple-whole"></i> Food Categories</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="nutrition-facts"><i class="fa-solid fa-circle-info"></i> Nutrition Facts & DVs</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="meal-planner"><i class="fa-solid fa-calendar-days"></i> Weekly Meal Planner</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="calculator"><i class="fa-solid fa-calculator"></i> Calorie Calculator</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="recipes"><i class="fa-solid fa-bowl-food"></i> Healthy Recipes</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="dashboard"><i class="fa-solid fa-chart-pie"></i> User Dashboard</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="diary"><i class="fa-solid fa-book-open"></i> Daily Food Diary</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="compare"><i class="fa-solid fa-scale-balanced"></i> Food Comparison Tool</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="about"><i class="fa-solid fa-users"></i> About NutriLife</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="contact"><i class="fa-solid fa-envelope"></i> Contact Us</a></li>
+      <li><a href="#" class="mobile-nav-link" data-view-target="login"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a></li>
+    </ul>
+  </nav>
+
+  <!-- =========================================================================
+       MAIN SPA VIEWS
+       ========================================================================= -->
+  <main>
+
+    <!-- =======================================================================
+         VIEW 1: HOMEPAGE
+         ======================================================================= -->
+    <section class="app-view" id="view-home">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-tagline">
+              <i class="fa-solid fa-heart-pulse"></i> Certified Evidence-Based Nutrition
+            </div>
+            <h1 class="hero-title">
+              Eat Healthy, <br />
+              <span class="highlight">Live Better.</span>
+            </h1>
+            <p class="hero-description">
+              Discover nutrient-dense foods, calculate precise daily calorie targets, track macronutrients, and build balanced weekly meal plans engineered for vitality and lifelong wellness.
+            </p>
+
+            <!-- Quick Food Search -->
+            <div class="hero-search-bar">
+              <i class="fa-solid fa-magnifying-glass" style="color: var(--text-subtle); margin-right: 0.5rem;"></i>
+              <input type="text" id="hero-search-input" placeholder="Search foods (e.g. salmon, quinoa, spinach, berries)..." />
+              <button class="btn btn-primary" id="hero-search-btn">
+                <span>Explore</span>
+              </button>
+            </div>
+
+            <!-- Call-to-Action Buttons -->
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg" data-view-target="foods">
+                <i class="fa-solid fa-apple-whole"></i> Explore Foods
+              </button>
+              <button class="btn btn-secondary btn-lg" data-view-target="calculator">
+                <i class="fa-solid fa-calculator"></i> Calculate Calories
+              </button>
+              <button class="btn btn-outline btn-lg" data-view-target="meal-planner">
+                <i class="fa-solid fa-calendar-check"></i> Plan Your Meals
+              </button>
+            </div>
+
+            <!-- Verified Stats Row -->
+            <div class="hero-stats-row">
+              <div class="hero-stat-item">
+                <h4>30+</h4>
+                <p>Nutrient-Dense Foods</p>
+              </div>
+              <div class="hero-stat-item">
+                <h4>100%</h4>
+                <p>USDA Verified Data</p>
+              </div>
+              <div class="hero-stat-item">
+                <h4>7-Day</h4>
+                <p>Interactive Planner</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Composition -->
+          <div class="hero-visual-card">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="Nutritious Colorful Meal Prep Bowl" class="hero-main-img" />
+
+            <!-- Floating Pill 1: Healthy Fats & Protein -->
+            <div class="floating-pill floating-pill-1">
+              <div class="pill-icon green">
+                <i class="fa-solid fa-chart-pie"></i>
+              </div>
+              <div class="pill-text">
+                <h5>Optimal Macro Split</h5>
+                <p>High-Protein & Healthy Fats</p>
+              </div>
+            </div>
+
+            <!-- Floating Pill 2: Daily Calories -->
+            <div class="floating-pill floating-pill-2">
+              <div class="pill-icon orange">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+              </div>
+              <div class="pill-text">
+                <h5>1,750 kcal</h5>
+                <p>Daily Satiety Target</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Nutrition Tip of the Day Banner -->
+      <div class="container">
+        <div class="tip-banner-card">
+          <div class="tip-content">
+            <div class="tip-icon-box">
+              <i class="fa-solid fa-lightbulb" id="daily-tip-icon"></i>
+            </div>
+            <div class="tip-text-box">
+              <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.35rem;">
+                <span class="badge badge-green" id="daily-tip-category">Hydration</span>
+                <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase;">Daily Nutrition Tip</span>
+              </div>
+              <h4 id="daily-tip-title">The 30-Minute Morning Hydration Habit</h4>
+              <p id="daily-tip-text">Drinking 500ml of water right after waking up fires up your resting metabolic rate by up to 30% for 60 minutes and flushes out cellular overnight metabolic waste.</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="next-tip-btn" style="flex-shrink: 0;">
+            <i class="fa-solid fa-rotate"></i> Next Tip
+          </button>
+        </div>
+      </div>
+
+      <!-- Core Nutrition Principles Section -->
+      <div class="container" style="padding: 2rem 0 4rem 0;">
+        <div class="section-header">
+          <span class="section-tag">Science-Backed Approach</span>
+          <h2 class="section-title">The 4 Pillars of Sustainable Nutrition</h2>
+          <p class="section-subtitle">Achieve permanent vitality without extreme fad diets or exhausting deprivation.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.75rem;">
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+            <div style="width: 50px; height: 50px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem;">
+              <i class="fa-solid fa-drumstick-bite"></i>
+            </div>
+            <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Adequate Leucine Protein</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">Consuming 25-35g protein per meal stimulates muscle protein synthesis, preserving metabolic rate while burning body fat.</p>
+          </div>
+
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+            <div style="width: 50px; height: 50px; border-radius: var(--radius-md); background: var(--secondary-soft); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem;">
+              <i class="fa-solid fa-wheat-awn"></i>
+            </div>
+            <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Prebiotic Soluble Fiber</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">Targeting 30g+ of dietary fiber daily feeds diverse microbiome strains, reduces blood sugar volatility, and promotes gut integrity.</p>
+          </div>
+
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+            <div style="width: 50px; height: 50px; border-radius: var(--radius-md); background: var(--accent-warm-soft); color: var(--accent-warm); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem;">
+              <i class="fa-solid fa-fish"></i>
+            </div>
+            <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Anti-Inflammatory Lipids</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">Omega-3 fatty acids from wild fish, nuts, and monounsaturated oleic acid protect brain neurons and suppress inflammatory cytokines.</p>
+          </div>
+
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+            <div style="width: 50px; height: 50px; border-radius: var(--radius-md); background: var(--accent-purple-soft); color: var(--accent-purple); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem;">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Cellular Hydration</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">Adequate fluid with electrolyte balance optimizes mitochondrial ATP generation, digestive motility, and mental focus throughout the day.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Healthy Foods Preview -->
+      <div class="container" style="padding-bottom: 4rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span class="section-tag">Curated Superfoods</span>
+            <h2 class="section-title" style="margin-bottom: 0;">Featured Healthy Foods</h2>
+          </div>
+          <button class="btn btn-secondary" data-view-target="foods">
+            <span>View All Foods</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.75rem;">
+          <!-- Card 1 -->
+          <div class="food-card" onclick="NutriApp.openFoodModal('salmon')" style="cursor: pointer;">
+            <div class="food-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" alt="Wild Salmon" class="food-card-img" />
+              <span class="food-card-badge">Protein</span>
+            </div>
+            <div class="food-card-body">
+              <h4 class="food-card-title">Wild Atlantic Salmon Fillet</h4>
+              <span class="food-serving-label">Serving: 100g (cooked)</span>
+              <p class="food-description">Premier ocean protein packed with 2,000mg Omega-3 EPA/DHA fatty acids.</p>
+              <div class="macro-pills-row">
+                <div class="macro-pill-item"><div class="val">206</div><div class="lbl">Calories</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--primary);">22g</div><div class="lbl">Protein</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--secondary);">0g</div><div class="lbl">Carbs</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--accent-warm);">12.3g</div><div class="lbl">Fat</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="food-card" onclick="NutriApp.openFoodModal('avocado')" style="cursor: pointer;">
+            <div class="food-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80" alt="Avocado" class="food-card-img" />
+              <span class="food-card-badge">Fruits</span>
+            </div>
+            <div class="food-card-body">
+              <h4 class="food-card-title">Hass Avocado</h4>
+              <span class="food-serving-label">Serving: 1/2 medium (100g)</span>
+              <p class="food-description">Creamy fruit loaded with monounsaturated oleic fats, potassium, and lutein.</p>
+              <div class="macro-pills-row">
+                <div class="macro-pill-item"><div class="val">160</div><div class="lbl">Calories</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--primary);">2g</div><div class="lbl">Protein</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--secondary);">8.5g</div><div class="lbl">Carbs</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--accent-warm);">14.7g</div><div class="lbl">Fat</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="food-card" onclick="NutriApp.openFoodModal('blueberries')" style="cursor: pointer;">
+            <div class="food-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80" alt="Blueberries" class="food-card-img" />
+              <span class="food-card-badge">Fruits</span>
+            </div>
+            <div class="food-card-body">
+              <h4 class="food-card-title">Wild Blueberries</h4>
+              <span class="food-serving-label">Serving: 1 cup (148g)</span>
+              <p class="food-description">The ultimate antioxidant superfood rich in anthocyanins that protect cellular integrity.</p>
+              <div class="macro-pills-row">
+                <div class="macro-pill-item"><div class="val">84</div><div class="lbl">Calories</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--primary);">1.1g</div><div class="lbl">Protein</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--secondary);">21.4g</div><div class="lbl">Carbs</div></div>
+                <div class="macro-pill-item"><div class="val" style="color: var(--accent-warm);">0.5g</div><div class="lbl">Fat</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: FOOD CATEGORIES & CATALOG
+         ======================================================================= -->
+    <section class="app-view" id="view-foods">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Nutrient Database</span>
+          <h2 class="section-title">Explore Healthy Food Categories</h2>
+          <p class="section-subtitle">Discover whole foods, verify macro distributions, inspect micronutrient profiles, and log foods into your daily plan.</p>
+        </div>
+
+        <!-- Controls: Search & Sort Bar -->
+        <div class="food-controls-bar">
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="food-search-input" placeholder="Search foods by name, benefit, or nutrient..." />
+          </div>
+
+          <div class="filter-sort-group">
+            <label style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">Sort By:</label>
+            <select class="filter-select" id="food-sort-select">
+              <option value="featured">Featured / Recommended</option>
+              <option value="cal-low">Lowest Calories First</option>
+              <option value="cal-high">Highest Calories First</option>
+              <option value="protein-high">Highest Protein</option>
+              <option value="fiber-high">Highest Fiber</option>
+              <option value="name-asc">Alphabetical (A - Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="category-chips-scroll" id="category-chips">
+          <!-- Populated dynamically by NutriApp.initFoodCatalog() -->
+        </div>
+
+        <!-- Dynamic Food Grid -->
+        <div class="foods-grid" id="foods-grid">
+          <!-- Rendered by NutriApp.renderFoodCards() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: NUTRITIONAL INFORMATION & DRI GUIDE
+         ======================================================================= -->
+    <section class="app-view" id="view-nutrition-facts">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Clinical Reference</span>
+          <h2 class="section-title">Nutritional Information & Daily Intakes</h2>
+          <p class="section-subtitle">Understand Daily Recommended Values (DRVs), macronutrient ratios, and how to read standard FDA nutrition labels.</p>
+        </div>
+
+        <!-- Educational Cards Grid -->
+        <div class="split-weighted-grid" style="margin-bottom: 3.5rem;">
+          <!-- Reference Daily Intake Table -->
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm);">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+              <i class="fa-solid fa-clipboard-check" style="color: var(--primary); font-size: 1.4rem;"></i>
+              <h3 style="font-size: 1.35rem; font-weight: 800;">Standard Daily Recommended Values (DV)</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+              Based on the standard 2,000 calorie reference diet established by the FDA and Institute of Medicine. Individual requirements vary based on age, gender, and activity.
+            </p>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border-light); text-align: left; color: var(--text-muted);">
+                  <th style="padding: 0.75rem 0;">Nutrient</th>
+                  <th style="padding: 0.75rem 0;">Daily Target</th>
+                  <th style="padding: 0.75rem 0;">Primary Physiological Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border-light);">
+                  <td style="padding: 0.75rem 0; font-weight: 700;">Protein</td>
+                  <td style="padding: 0.75rem 0; color: var(--primary); font-weight: 700;">50 – 140g</td>
+                  <td style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.88rem;">Tissue repair, immune antibodies, muscle preservation</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-light);">
+                  <td style="padding: 0.75rem 0; font-weight: 700;">Dietary Fiber</td>
+                  <td style="padding: 0.75rem 0; color: var(--primary); font-weight: 700;">28 – 35g</td>
+                  <td style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.88rem;">Microbiome diversity, bile binding, glycemic control</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-light);">
+                  <td style="padding: 0.75rem 0; font-weight: 700;">Healthy Fats</td>
+                  <td style="padding: 0.75rem 0; color: var(--primary); font-weight: 700;">65 – 75g</td>
+                  <td style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.88rem;">Hormone production, nerve myelin sheath, vitamin absorption</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-light);">
+                  <td style="padding: 0.75rem 0; font-weight: 700;">Potassium</td>
+                  <td style="padding: 0.75rem 0; color: var(--primary); font-weight: 700;">4,700 mg</td>
+                  <td style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.88rem;">Electrolyte balance, sodium excretion, heart rhythm</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-light);">
+                  <td style="padding: 0.75rem 0; font-weight: 700;">Calcium</td>
+                  <td style="padding: 0.75rem 0; color: var(--primary); font-weight: 700;">1,300 mg</td>
+                  <td style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.88rem;">Bone mineral density, vascular contraction, muscular firing</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-light);">
+                  <td style="padding: 0.75rem 0; font-weight: 700;">Vitamin C</td>
+                  <td style="padding: 0.75rem 0; color: var(--primary); font-weight: 700;">90 mg</td>
+                  <td style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.88rem;">Proline collagen synthesis, white blood cell phagocytosis</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.75rem 0; font-weight: 700;">Water</td>
+                  <td style="padding: 0.75rem 0; color: var(--primary); font-weight: 700;">2,500 – 3,200 ml</td>
+                  <td style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.88rem;">Cellular enzymatic reactions, body thermoregulation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Label Reading Guide -->
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm);">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+              <i class="fa-solid fa-barcode" style="color: var(--secondary); font-size: 1.4rem;"></i>
+              <h3 style="font-size: 1.35rem; font-weight: 800;">How to Read Nutrition Labels</h3>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div style="background: var(--bg-main); border-left: 4px solid var(--primary); padding: 1rem; border-radius: var(--radius-md);">
+                <h5 style="font-weight: 700; margin-bottom: 0.25rem;">1. Check the Serving Size First</h5>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">All calorie and nutrient calculations on the label are calibrated to this exact serving weight. If you eat double, multiply every number by 2.</p>
+              </div>
+
+              <div style="background: var(--bg-main); border-left: 4px solid var(--secondary); padding: 1rem; border-radius: var(--radius-md);">
+                <h5 style="font-weight: 700; margin-bottom: 0.25rem;">2. The 5/20 Rule for % Daily Value</h5>
+                <p style="font-size: 0.88rem; color: var(--text-muted);"><b>5% DV or less</b> is low (look for this in Added Sugars and Saturated Fats). <b>20% DV or more</b> is high (look for this in Protein, Fiber, and Potassium).</p>
+              </div>
+
+              <div style="background: var(--bg-main); border-left: 4px solid var(--accent-warm); padding: 1rem; border-radius: var(--radius-md);">
+                <h5 style="font-weight: 700; margin-bottom: 0.25rem;">3. Net Carbohydrates vs Total Carbs</h5>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Subtract Dietary Fiber from Total Carbs to find Net Impact Carbs that influence blood sugar: <code>Net Carbs = Total Carbs - Dietary Fiber</code>.</p>
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <button class="btn btn-primary" onclick="NutriApp.openFoodModal('apple')">
+                <i class="fa-solid fa-magnifying-glass"></i> View Interactive FDA Label Example
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 4: INTERACTIVE WEEKLY MEAL PLANNER
+         ======================================================================= -->
+    <section class="app-view" id="view-meal-planner">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Interactive Planner</span>
+          <h2 class="section-title">Weekly Balanced Meal Planner</h2>
+          <p class="section-subtitle">Map breakfast, lunch, dinner, and snacks from Monday to Sunday. Real-time calorie and macro calculations with clean print exporting.</p>
+        </div>
+
+        <div class="meal-planner-wrap">
+          <!-- Weekday Navigation Tabs -->
+          <div class="week-days-nav">
+            <button class="day-tab-btn active" data-day="monday">
+              <div class="day-title">Monday</div>
+              <div class="day-sub">Day 1</div>
+            </button>
+            <button class="day-tab-btn" data-day="tuesday">
+              <div class="day-title">Tuesday</div>
+              <div class="day-sub">Day 2</div>
+            </button>
+            <button class="day-tab-btn" data-day="wednesday">
+              <div class="day-title">Wednesday</div>
+              <div class="day-sub">Day 3</div>
+            </button>
+            <button class="day-tab-btn" data-day="thursday">
+              <div class="day-title">Thursday</div>
+              <div class="day-sub">Day 4</div>
+            </button>
+            <button class="day-tab-btn" data-day="friday">
+              <div class="day-title">Friday</div>
+              <div class="day-sub">Day 5</div>
+            </button>
+            <button class="day-tab-btn" data-day="saturday">
+              <div class="day-title">Saturday</div>
+              <div class="day-sub">Day 6</div>
+            </button>
+            <button class="day-tab-btn" data-day="sunday">
+              <div class="day-title">Sunday</div>
+              <div class="day-sub">Day 7</div>
+            </button>
+          </div>
+
+          <!-- Planner Daily Totals Summary Card -->
+          <div class="planner-day-summary-card">
+            <div class="planner-summary-stats">
+              <div class="stat-metric-box">
+                <span class="metric-label">Planned Calories</span>
+                <span class="metric-value" id="planner-total-calories">0 kcal</span>
+              </div>
+              <div class="stat-metric-box">
+                <span class="metric-label">Target Goal</span>
+                <span class="metric-value" id="planner-target-calories" style="color: var(--text-muted);">1,700 kcal</span>
+              </div>
+              <div class="stat-metric-box">
+                <span class="metric-label">Protein</span>
+                <span class="metric-value" id="planner-total-protein" style="color: var(--primary);">0g</span>
+              </div>
+              <div class="stat-metric-box">
+                <span class="metric-label">Carbohydrates</span>
+                <span class="metric-value" id="planner-total-carbs" style="color: var(--secondary);">0g</span>
+              </div>
+              <div class="stat-metric-box">
+                <span class="metric-label">Healthy Fat</span>
+                <span class="metric-value" id="planner-total-fat" style="color: var(--accent-warm);">0g</span>
+              </div>
+            </div>
+
+            <!-- Print / Export Action -->
+            <button class="btn btn-secondary no-print" id="print-meal-plan-btn">
+              <i class="fa-solid fa-print"></i> Generate Printable Plan
+            </button>
+          </div>
+
+          <!-- 4 Meal Slots Grid -->
+          <div class="meal-slots-grid">
+            <!-- 1. Breakfast Slot -->
+            <div class="meal-slot-card">
+              <div class="meal-slot-header">
+                <div class="meal-slot-title">
+                  <i class="fa-solid fa-mug-saucer"></i>
+                  <span>Breakfast</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="NutriApp.openAddMealModal('breakfast')">
+                  <i class="fa-solid fa-plus"></i> Add Food
+                </button>
+              </div>
+              <div class="meal-items-list" id="planner-slot-breakfast">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- 2. Lunch Slot -->
+            <div class="meal-slot-card">
+              <div class="meal-slot-header">
+                <div class="meal-slot-title">
+                  <i class="fa-solid fa-bowl-food"></i>
+                  <span>Lunch</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="NutriApp.openAddMealModal('lunch')">
+                  <i class="fa-solid fa-plus"></i> Add Food
+                </button>
+              </div>
+              <div class="meal-items-list" id="planner-slot-lunch">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- 3. Dinner Slot -->
+            <div class="meal-slot-card">
+              <div class="meal-slot-header">
+                <div class="meal-slot-title">
+                  <i class="fa-solid fa-plate-wheat"></i>
+                  <span>Dinner</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="NutriApp.openAddMealModal('dinner')">
+                  <i class="fa-solid fa-plus"></i> Add Food
+                </button>
+              </div>
+              <div class="meal-items-list" id="planner-slot-dinner">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- 4. Healthy Snacks Slot -->
+            <div class="meal-slot-card">
+              <div class="meal-slot-header">
+                <div class="meal-slot-title">
+                  <i class="fa-solid fa-apple-whole"></i>
+                  <span>Healthy Snacks</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="NutriApp.openAddMealModal('snacks')">
+                  <i class="fa-solid fa-plus"></i> Add Food
+                </button>
+              </div>
+              <div class="meal-items-list" id="planner-slot-snacks">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 5: CALORIE & MACRO CALCULATOR
+         ======================================================================= -->
+    <section class="app-view" id="view-calculator">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Science-Based Estimator</span>
+          <h2 class="section-title">Calorie & Macro Calculator</h2>
+          <p class="section-subtitle">Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), Body Mass Index (BMI), and recommended macro splits.</p>
+        </div>
+
+        <div class="calculator-layout-grid">
+          <!-- Input Form Card -->
+          <div class="calc-form-card">
+            <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.65rem;">
+              <i class="fa-solid fa-sliders" style="color: var(--primary);"></i> Personal Biomarkers
+            </h3>
+
+            <form id="calorie-calculator-form">
+              <!-- Gender Select -->
+              <div class="form-group">
+                <label class="form-label">Biological Gender</label>
+                <div class="radio-cards-group">
+                  <input type="radio" name="calc-gender" id="gender-female" value="female" class="radio-card-input" checked />
+                  <label for="gender-female" class="radio-card-label">
+                    <i class="fa-solid fa-venus"></i> Female
+                  </label>
+
+                  <input type="radio" name="calc-gender" id="gender-male" value="male" class="radio-card-input" />
+                  <label for="gender-male" class="radio-card-label">
+                    <i class="fa-solid fa-mars"></i> Male
+                  </label>
+                </div>
+              </div>
+
+              <!-- Age & Height -->
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label class="form-label" for="calc-age">Age (years)</label>
+                  <input type="number" id="calc-age" class="form-input" min="15" max="100" value="28" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="calc-height">Height (cm)</label>
+                  <input type="number" id="calc-height" class="form-input" min="100" max="250" value="168" required />
+                </div>
+              </div>
+
+              <!-- Weight & Activity Level -->
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label class="form-label" for="calc-weight">Weight (kg)</label>
+                  <input type="number" id="calc-weight" class="form-input" min="30" max="250" step="0.5" value="64" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="calc-activity">Activity Level</label>
+                  <select id="calc-activity" class="form-select">
+                    <option value="sedentary">Sedentary (Desk Job, little exercise)</option>
+                    <option value="lightly-active">Lightly Active (Exercise 1-3 days/week)</option>
+                    <option value="moderately-active" selected>Moderately Active (Exercise 3-5 days/week)</option>
+                    <option value="very-active">Very Active (Heavy training 6-7 days/week)</option>
+                    <option value="extremely-active">Extremely Active (Athletic double sessions / Physical job)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Fitness Goal -->
+              <div class="form-group">
+                <label class="form-label">Primary Fitness Goal</label>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                  <label style="display: flex; align-items: center; gap: 0.65rem; background: var(--bg-main); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1.5px solid var(--border-light); cursor: pointer;">
+                    <input type="radio" name="calc-goal" value="weight-loss" checked style="accent-color: var(--primary);" />
+                    <div>
+                      <b style="font-size: 0.95rem;">Weight Loss (Standard Deficit)</b>
+                      <div style="font-size: 0.8rem; color: var(--text-muted);">-500 kcal/day for steady fat loss (~0.5 kg / week)</div>
+                    </div>
+                  </label>
+
+                  <label style="display: flex; align-items: center; gap: 0.65rem; background: var(--bg-main); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1.5px solid var(--border-light); cursor: pointer;">
+                    <input type="radio" name="calc-goal" value="maintenance" style="accent-color: var(--primary);" />
+                    <div>
+                      <b style="font-size: 0.95rem;">Maintenance & Longevity</b>
+                      <div style="font-size: 0.8rem; color: var(--text-muted);">Caloric balance to sustain current weight and fuel workouts</div>
+                    </div>
+                  </label>
+
+                  <label style="display: flex; align-items: center; gap: 0.65rem; background: var(--bg-main); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1.5px solid var(--border-light); cursor: pointer;">
+                    <input type="radio" name="calc-goal" value="weight-gain" style="accent-color: var(--primary);" />
+                    <div>
+                      <b style="font-size: 0.95rem;">Muscle Building / Weight Gain</b>
+                      <div style="font-size: 0.8rem; color: var(--text-muted);">+400 kcal/day surplus to optimize hypertrophy</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">
+                <i class="fa-solid fa-calculator"></i> Calculate Nutrition Targets
+              </button>
+            </form>
+          </div>
+
+          <!-- Results Card -->
+          <div class="calc-results-card">
+            <!-- Top Target Calorie Banner -->
+            <div class="results-header-banner">
+              <h4>Suggested Daily Calorie Target</h4>
+              <div class="target-cal-num" id="calc-result-target">1,700</div>
+              <p id="calc-result-goal-desc">Caloric deficit of ~500 kcal for steady fat loss (approx. 0.5 kg / week).</p>
+            </div>
+
+            <!-- Key Biomarker Metrics -->
+            <div class="results-metrics-grid">
+              <div class="result-metric-card">
+                <h5>Body Mass Index (BMI)</h5>
+                <div class="val" id="calc-result-bmi">22.7</div>
+                <span class="status status-green" id="calc-result-bmi-status">Healthy Weight</span>
+              </div>
+              <div class="result-metric-card">
+                <h5>BMR (Resting)</h5>
+                <div class="val" id="calc-result-bmr">1,412 kcal</div>
+                <span class="status" style="color: var(--text-muted);">Baseline Organs</span>
+              </div>
+              <div class="result-metric-card">
+                <h5>TDEE (Daily Burn)</h5>
+                <div class="val" id="calc-result-tdee">2,188 kcal</div>
+                <span class="status" style="color: var(--text-muted);">Total Daily Burn</span>
+              </div>
+            </div>
+
+            <!-- Macro Breakdown Doughnut Chart -->
+            <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; text-align: center;">Recommended Macronutrient Split</h4>
+            <div class="chart-container-box">
+              <canvas id="calc-macro-chart"></canvas>
+            </div>
+
+            <!-- Apply Target Action -->
+            <button class="btn btn-primary" id="apply-calc-to-profile-btn" style="width: 100%;">
+              <i class="fa-solid fa-check"></i> Apply Target to My Dashboard & Planner
+            </button>
+
+            <!-- Legal/Educational Disclaimer -->
+            <p class="disclaimer-note">
+              <b>Educational Notice:</b> Calculations use the peer-reviewed Mifflin-St Jeor formula and ACSM guidelines. These values represent estimates for healthy individuals and do not replace professional medical nutrition therapy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 6: HEALTHY RECIPES
+         ======================================================================= -->
+    <section class="app-view" id="view-recipes">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Chef & Nutritionist Curated</span>
+          <h2 class="section-title">Healthy & Delicious Recipes</h2>
+          <p class="section-subtitle">Easy-to-prepare whole food recipes complete with full ingredient checklists, step-by-step instructions, and exact macro counts.</p>
+        </div>
+
+        <!-- Recipe Controls: Search & Category Select -->
+        <div class="food-controls-bar">
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="recipe-search-input" placeholder="Search recipes by name or ingredient (e.g. salmon, quinoa, parfait)..." />
+          </div>
+
+          <div class="filter-sort-group">
+            <label style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">Category:</label>
+            <select class="filter-select" id="recipe-category-select">
+              <option value="all">All Recipe Categories</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Smoothies">Smoothies</option>
+              <option value="Salads">Salads</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Recipes Grid -->
+        <div class="recipes-grid" id="recipes-grid">
+          <!-- Rendered dynamically by NutriApp.renderRecipeCards() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 7: USER DASHBOARD
+         ======================================================================= -->
+    <section class="app-view" id="view-dashboard">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Personal Command Center</span>
+          <h2 class="section-title">Your Nutrition Dashboard</h2>
+          <p class="section-subtitle">Track today's caloric balance, monitor macronutrient targets, log water hydration, and review your weekly trends.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left Column: Calorie Ring & Macro Bars -->
+          <div>
+            <!-- Calorie Ring Progress Card -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">
+                  <i class="fa-solid fa-fire"></i>
+                  <span>Today's Calorie Progress</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" data-view-target="diary">
+                  <i class="fa-solid fa-plus"></i> Log Food
+                </button>
+              </div>
+
+              <div class="calorie-overview-card">
+                <!-- Circular SVG Progress Ring -->
+                <div class="calorie-gauge-wrap">
+                  <svg viewBox="0 0 100 100">
+                    <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                    <circle class="gauge-fill" id="dash-gauge-fill" cx="50" cy="50" r="40"></circle>
+                  </svg>
+                  <div class="gauge-center-text">
+                    <div class="num" id="dash-cal-consumed">813</div>
+                    <div class="lbl">kcal consumed</div>
+                  </div>
+                </div>
+
+                <!-- Macro Progress Bars -->
+                <div class="macro-progress-bars">
+                  <div class="macro-bar-item">
+                    <div class="macro-bar-label">
+                      <span>Protein</span>
+                      <span id="dash-p-text" style="color: var(--primary);">82g / 128g</span>
+                    </div>
+                    <div class="macro-track">
+                      <div class="macro-progress protein" id="dash-bar-protein" style="width: 64%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="macro-bar-item">
+                    <div class="macro-bar-label">
+                      <span>Carbohydrates</span>
+                      <span id="dash-c-text" style="color: var(--secondary);">95g / 170g</span>
+                    </div>
+                    <div class="macro-track">
+                      <div class="macro-progress carbs" id="dash-bar-carbs" style="width: 55%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="macro-bar-item">
+                    <div class="macro-bar-label">
+                      <span>Healthy Fats</span>
+                      <span id="dash-f-text" style="color: var(--accent-warm);">25g / 57g</span>
+                    </div>
+                    <div class="macro-track">
+                      <div class="macro-progress fat" id="dash-bar-fat" style="width: 44%;"></div>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 0.5rem;">
+                    <span>Remaining: <b id="dash-cal-remaining">887</b> kcal</span>
+                    <span>Daily Goal: <b id="dash-cal-target">1,700</b> kcal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Nutrition Trend Chart -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">
+                  <i class="fa-solid fa-chart-column"></i>
+                  <span>7-Day Caloric Intake Trend</span>
+                </div>
+                <span class="badge badge-green" id="dash-weekly-target-badge">Target: 1,700 kcal</span>
+              </div>
+              <div style="height: 260px; width: 100%;">
+                <canvas id="dash-weekly-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Favorite Foods Quick Gallery -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">
+                  <i class="fa-solid fa-heart" style="color: #ef4444;"></i>
+                  <span>Favorite Foods & Superfoods</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" data-view-target="foods">Explore More</button>
+              </div>
+              <div id="dash-favorites-container">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Water Tracker & Profile Snapshot -->
+          <div>
+            <!-- Water Intake Tracker -->
+            <div class="water-tracker-card dash-card">
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #0284c7; margin-bottom: 0.35rem;">
+                <i class="fa-solid fa-droplet"></i> Water Intake Tracker
+              </h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Optimal cellular hydration goal: 2,500 ml/day</p>
+
+              <!-- Water Bottle Graphic -->
+              <div class="water-bottle-visual">
+                <div class="water-fill" id="water-fill-level" style="height: 70%;"></div>
+              </div>
+
+              <div style="font-size: 1.6rem; font-weight: 900; color: var(--text-main);" id="water-consumed-text">1,750 / 2,500 ml</div>
+              <p style="font-size: 0.85rem; color: #0284c7; font-weight: 600;" id="water-pct-text">70% of daily target reached</p>
+
+              <!-- Quick Log Buttons -->
+              <div class="water-quick-buttons">
+                <button class="btn btn-secondary btn-sm" id="water-add-250">
+                  <i class="fa-solid fa-plus"></i> 250ml
+                </button>
+                <button class="btn btn-secondary btn-sm" id="water-add-500">
+                  <i class="fa-solid fa-plus"></i> 500ml
+                </button>
+                <button class="btn btn-outline btn-sm" id="water-reset" title="Reset Counter">
+                  <i class="fa-solid fa-rotate-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Profile & Goal Card -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">
+                  <i class="fa-solid fa-user-check"></i>
+                  <span>Personal Goal</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" data-view-target="calculator">Edit</button>
+              </div>
+
+              <div style="background: var(--bg-main); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.92rem;">
+                  <span style="color: var(--text-muted);">Current Goal:</span>
+                  <b id="dash-goal-name" style="color: var(--primary);">Weight Loss</b>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.92rem;">
+                  <span style="color: var(--text-muted);">Target Adjustment:</span>
+                  <b id="dash-goal-delta">-500 kcal / day</b>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.92rem;">
+                  <span style="color: var(--text-muted);">Weekly Projection:</span>
+                  <b id="dash-goal-projection" style="color: var(--text-main);">-0.5 kg / week</b>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" style="width: 100%;" data-view-target="meal-planner">
+                <i class="fa-solid fa-calendar-days"></i> Open Weekly Planner
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 8: DAILY FOOD DIARY
+         ======================================================================= -->
+    <section class="app-view" id="view-diary">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Nutrition Log</span>
+          <h2 class="section-title">Daily Food Diary</h2>
+          <p class="section-subtitle">Track everything you eat and drink today with real-time running calorie and macro sums.</p>
+        </div>
+
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="font-size: 1.35rem; font-weight: 800;">Logged Food Entries for Today</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">Entries are saved directly to your browser.</p>
+            </div>
+            <button class="btn btn-primary" id="diary-add-entry-btn">
+              <i class="fa-solid fa-plus"></i> Log Food Entry
+            </button>
+          </div>
+
+          <div class="diary-table-wrap">
+            <table class="diary-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Meal Slot</th>
+                  <th>Food Item</th>
+                  <th>Calories</th>
+                  <th>Protein</th>
+                  <th>Carbs</th>
+                  <th>Fat</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="diary-entries-table-body">
+                <!-- Rendered dynamically by NutriApp.renderDiaryView() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 9: FOOD COMPARISON TOOL
+         ======================================================================= -->
+    <section class="app-view" id="view-compare">
+      <div class="container" style="padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-tag">Direct Evaluation</span>
+          <h2 class="section-title">Food Comparison Tool</h2>
+          <p class="section-subtitle">Compare two whole foods head-to-head. Identify higher protein density, richer dietary fiber, and superior micronutrient contents.</p>
+        </div>
+
+        <div class="comparison-container">
+          <!-- Food Selectors Grid -->
+          <div class="compare-selectors-grid">
+            <div class="compare-food-select-card">
+              <label class="form-label">Select First Food:</label>
+              <select class="compare-select-dropdown" id="compare-food-1"></select>
+              <div id="compare-card-1" style="text-align: center;"></div>
+            </div>
+
+            <div class="vs-badge-circle">VS</div>
+
+            <div class="compare-food-select-card">
+              <label class="form-label">Select Second Food:</label>
+              <select class="compare-select-dropdown" id="compare-food-2"></select>
+              <div id="compare-card-2" style="text-align: center;"></div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="comparison-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Nutritional Metric</th>
+                  <th id="compare-th-1">Food Item 1</th>
+                  <th id="compare-th-2">Food Item 2</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-table-body">
+                <!-- Rendered dynamically by NutriApp.updateComparisonView() -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Chart.js Side by Side Bar Chart -->
+          <h4 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; text-align: center;">Nutritional Visual Comparison</h4>
+          <div style="height: 320px; width: 100%;">
+            <canvas id="compare-bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 10: ABOUT US
+         ======================================================================= -->
+    <section class="app-view" id="view-about">
+      <div class="container" style="padding: 2.5rem 0 4rem 0;">
+        <div class="section-header">
+          <span class="section-tag">Our Mission & Philosophy</span>
+          <h2 class="section-title">Empowering Health Through Nutrition Science</h2>
+          <p class="section-subtitle">NutriLife is built on the belief that nutrition is the most powerful preventative medicine on Earth.</p>
+        </div>
+
+        <div class="split-2col-grid" style="margin-bottom: 4rem;">
+          <div>
+            <h3 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.3;">Whole Foods Over Fad Diets</h3>
+            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.25rem;">
+              The modern food landscape is flooded with misleading crash diets, ultra-processed products marketed as healthy, and extreme restriction dogmas that are impossible to maintain long term.
+            </p>
+            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7;">
+              NutriLife strips away the noise and delivers transparent, evidence-based nutrition science. We empower you with accurate food profiles, authentic macro targets, and flexible meal planning systems that fit your lifestyle.
+            </p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Fresh ingredients" style="width: 100%; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);" />
+        </div>
+
+        <!-- FAQs Accordion -->
+        <div style="margin-top: 3rem;">
+          <div class="section-header">
+            <span class="section-tag">Common Questions</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Answers to common inquiries regarding calories, TDEE calculations, and weekly planning.</p>
+          </div>
+
+          <div class="faq-list" id="faq-accordion">
+            <!-- Rendered by NutriApp.initFaq() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 11: CONTACT US
+         ======================================================================= -->
+    <section class="app-view" id="view-contact">
+      <div class="container" style="padding: 2.5rem 0 4rem 0;">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Contact Our Clinical Nutrition Team</h2>
+          <p class="section-subtitle">Have questions about meal planning, special dietary requirements, or project collaborations? Send us a message.</p>
+        </div>
+
+        <div class="split-contact-grid">
+          <!-- Contact Info Card -->
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 2.5rem; box-shadow: var(--shadow-sm);">
+            <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1.5rem;">NutriLife Headquarters</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h5 style="font-size: 1rem; font-weight: 700;">Office Address</h5>
+                  <p style="color: var(--text-muted); font-size: 0.9rem;">742 Evergreen Wellness Boulevard, Suite 500, San Francisco, CA 94107</p>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--secondary-soft); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <h5 style="font-size: 1rem; font-weight: 700;">Email Support</h5>
+                  <p style="color: var(--text-muted); font-size: 0.9rem;">contact@nutrilife-wellness.org</p>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--accent-warm-soft); color: var(--accent-warm); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                  <h5 style="font-size: 1rem; font-weight: 700;">Consultation Hours</h5>
+                  <p style="color: var(--text-muted); font-size: 0.9rem;">Monday – Friday: 8:00 AM – 6:00 PM PST</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 2.5rem; box-shadow: var(--shadow-sm);">
+            <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1.5rem;">Send an Inquiry</h3>
+            <form id="contact-form">
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Your Full Name</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="e.g. Sarah Connor" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" class="form-input" placeholder="sarah@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Inquiry Subject</label>
+                <select id="contact-subject" class="form-select">
+                  <option value="nutrition">General Nutrition Questions</option>
+                  <option value="meal-planning">Weekly Meal Planning Guidance</option>
+                  <option value="dietary">Dietary Restrictions & Allergies</option>
+                  <option value="technical">Website Feedback or Bug Report</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Your Message</label>
+                <textarea id="contact-message" class="form-input" rows="5" placeholder="How can our clinical nutrition team help you today?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 11: MOBILE LOGIN, REGISTER & FORGOT PASSWORD
+         ======================================================================= -->
+    <section class="app-view active" id="view-login">
+      <div class="container section-padding">
+        <div class="auth-page-grid">
+          <!-- Left Welcome Panel -->
+          <div class="auth-brand-panel">
+            <div>
+              <div class="hero-tagline" style="background: rgba(255,255,255,0.18); color: #ffffff; border-color: rgba(255,255,255,0.28);">
+                <i class="fa-solid fa-shield-halved"></i> Secure NutriLife Access
+              </div>
+              <h2 style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-top: 1rem;">
+                Eat Healthy,<br />Track Effortlessly.
+              </h2>
+              <p style="margin-top: 0.85rem; opacity: 0.92; font-size: 0.98rem; line-height: 1.6;">
+                Sign in with your mobile number and password to sync your daily calorie targets, meal plans, food diary, and hydration goals.
+              </p>
+
+              <ul class="auth-feature-list">
+                <li>
+                  <i class="fa-solid fa-mobile-screen-button"></i>
+                  <span>Fast sign-in using your 10-digit mobile number</span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-key"></i>
+                  <span>Instant OTP-based Forgot Password recovery</span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-chart-line"></i>
+                  <span>Personal nutrition dashboard &amp; weekly planner</span>
+                </li>
+              </ul>
+            </div>
+
+            <div style="font-size: 0.85rem; opacity: 0.88;">
+              <i class="fa-solid fa-circle-info"></i> Demo credentials available on the login card for instant testing.
+            </div>
+          </div>
+
+          <!-- Right Auth Card -->
+          <div class="auth-form-card">
+            <!-- Tabs (hidden in Forgot Password mode) -->
+            <div class="auth-tabs" id="auth-mode-tabs">
+              <button type="button" class="auth-tab-btn active" id="tab-login-btn">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign In
+              </button>
+              <button type="button" class="auth-tab-btn" id="tab-register-btn">
+                <i class="fa-solid fa-user-plus"></i> Register
+              </button>
+            </div>
+
+            <!-- PANEL 1: LOGIN WITH MOBILE NUMBER & PASSWORD -->
+            <div id="auth-panel-login">
+              <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.35rem;">Welcome Back</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+                Enter your mobile number and password to open your NutriLife account.
+              </p>
+
+              <div class="auth-error-banner" id="login-error-banner">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="login-error-text"></span>
+              </div>
+
+              <form id="mobile-login-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="login-mobile">Mobile Number</label>
+                  <div class="input-with-icon">
+                    <span class="input-prefix-badge"><i class="fa-solid fa-phone"></i> +91</span>
+                    <input type="tel" id="login-mobile" class="form-input has-prefix" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="numeric" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                    <label class="form-label" for="login-password" style="margin-bottom: 0;">Password</label>
+                    <button type="button" class="auth-link-btn" id="go-forgot-password-btn">Forgot Password?</button>
+                  </div>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-lock input-icon-left"></i>
+                    <input type="password" id="login-password" class="form-input has-icon-left has-toggle-right" placeholder="Enter your password" required />
+                    <button type="button" class="password-toggle-btn" data-toggle-target="login-password" aria-label="Show or hide password">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.35rem; font-size: 0.88rem; color: var(--text-muted);">
+                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" id="login-remember" />
+                    <span>Remember me on this device</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                  <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                </button>
+              </form>
+
+              <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-top: 1.25rem;">
+                New to NutriLife?
+                <button type="button" class="auth-link-btn" id="switch-to-register-btn">Create Account</button>
+              </p>
+
+              <!-- Demo Quick Fill -->
+              <div class="demo-accounts-box">
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">
+                  <i class="fa-solid fa-bolt" style="color: var(--accent-warm);"></i> Quick Demo Fill (Password: <code>Password@123</code>):
+                </div>
+                <div class="demo-chip-row">
+                  <button type="button" class="demo-fill-chip" data-fill-mobile="9876543210">Alex (9876543210)</button>
+                  <button type="button" class="demo-fill-chip" data-fill-mobile="9123456780">David (9123456780)</button>
+                  <button type="button" class="demo-fill-chip" data-fill-mobile="9988776655">Maya (9988776655)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: REGISTER NEW ACCOUNT -->
+            <div id="auth-panel-register" style="display: none;">
+              <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.35rem;">Create Account</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+                Register with your mobile number and password to start tracking your nutrition.
+              </p>
+
+              <div class="auth-error-banner" id="register-error-banner">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="register-error-text"></span>
+              </div>
+
+              <form id="mobile-register-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="reg-name">Full Name</label>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-user input-icon-left"></i>
+                    <input type="text" id="reg-name" class="form-input has-icon-left" placeholder="e.g. Rahul Sharma" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="reg-mobile">Mobile Number</label>
+                  <div class="input-with-icon">
+                    <span class="input-prefix-badge"><i class="fa-solid fa-phone"></i> +91</span>
+                    <input type="tel" id="reg-mobile" class="form-input has-prefix" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="reg-email">Email Address (Optional)</label>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-envelope input-icon-left"></i>
+                    <input type="email" id="reg-email" class="form-input has-icon-left" placeholder="you@example.com" />
+                  </div>
+                </div>
+
+                <div class="form-group-row">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="reg-password">Password</label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-lock input-icon-left"></i>
+                      <input type="password" id="reg-password" class="form-input has-icon-left has-toggle-right" placeholder="Min 6 chars" required />
+                      <button type="button" class="password-toggle-btn" data-toggle-target="reg-password" aria-label="Show or hide password">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="reg-confirm-password">Confirm Password</label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-lock input-icon-left"></i>
+                      <input type="password" id="reg-confirm-password" class="form-input has-icon-left has-toggle-right" placeholder="Re-enter" required />
+                      <button type="button" class="password-toggle-btn" data-toggle-target="reg-confirm-password" aria-label="Show or hide password">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1.25rem;">
+                  <i class="fa-solid fa-user-check"></i> Create NutriLife Account
+                </button>
+              </form>
+
+              <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-top: 1.25rem;">
+                Already have an account?
+                <button type="button" class="auth-link-btn" id="switch-to-login-btn">Sign In</button>
+              </p>
+            </div>
+
+            <!-- PANEL 3: FORGOT PASSWORD (OTP + RESET) -->
+            <div id="auth-panel-forgot" style="display: none;">
+              <button type="button" class="auth-link-btn" id="back-to-login-btn" style="margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Sign In
+              </button>
+
+              <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.35rem;">Reset Password</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+                Verify your registered mobile number with a one-time OTP to set a new password.
+              </p>
+
+              <div class="auth-error-banner" id="forgot-error-banner">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="forgot-error-text"></span>
+              </div>
+
+              <!-- Step 1: Enter Mobile Number -->
+              <form id="forgot-step1-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="forgot-mobile">Registered Mobile Number</label>
+                  <div class="input-with-icon">
+                    <span class="input-prefix-badge"><i class="fa-solid fa-phone"></i> +91</span>
+                    <input type="tel" id="forgot-mobile" class="form-input has-prefix" placeholder="Enter your 10-digit mobile number" maxlength="10" inputmode="numeric" required />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                  <i class="fa-solid fa-paper-plane"></i> Send Reset OTP
+                </button>
+              </form>
+
+              <!-- Step 2: Enter OTP & New Password -->
+              <form id="forgot-step2-form" style="display: none;" novalidate>
+                <div class="otp-demo-banner show" id="forgot-otp-demo-banner">
+                  <div>
+                    <i class="fa-solid fa-comment-sms"></i>
+                    Demo OTP for <b id="forgot-target-mobile"></b>: <b id="forgot-demo-otp-code" style="font-size: 1rem; letter-spacing: 1px;"></b>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="autofill-otp-btn">Fill OTP</button>
+                </div>
+
+                <div class="form-group">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                    <label class="form-label" for="forgot-otp" style="margin-bottom: 0;">6-Digit OTP</label>
+                    <button type="button" class="auth-link-btn" id="resend-otp-btn">Resend OTP</button>
+                  </div>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-shield-halved input-icon-left"></i>
+                    <input type="text" id="forgot-otp" class="form-input has-icon-left" placeholder="Enter 6-digit OTP" maxlength="6" inputmode="numeric" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="forgot-new-password">New Password</label>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-lock input-icon-left"></i>
+                    <input type="password" id="forgot-new-password" class="form-input has-icon-left has-toggle-right" placeholder="Minimum 6 characters" required />
+                    <button type="button" class="password-toggle-btn" data-toggle-target="forgot-new-password" aria-label="Show or hide password">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="forgot-confirm-password">Confirm New Password</label>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-lock input-icon-left"></i>
+                    <input type="password" id="forgot-confirm-password" class="form-input has-icon-left has-toggle-right" placeholder="Re-enter new password" required />
+                    <button type="button" class="password-toggle-btn" data-toggle-target="forgot-confirm-password" aria-label="Show or hide password">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem;">
+                  <button type="button" class="btn btn-secondary" id="forgot-change-mobile-btn">Change Number</button>
+                  <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    <i class="fa-solid fa-check"></i> Reset Password
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODALS
+       ========================================================================= -->
+
+  <!-- 1. Food Detail & FDA Nutrition Facts Modal -->
+  <div class="modal-overlay" id="food-modal">
+    <div class="modal-card lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Food & Nutrition Details</h3>
+        <button class="modal-close-btn" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="food-modal-content">
+        <!-- Rendered by NutriApp.openFoodModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Recipe Cook & Ingredients Modal -->
+  <div class="modal-overlay" id="recipe-modal">
+    <div class="modal-card lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Healthy Recipe Details</h3>
+        <button class="modal-close-btn" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="recipe-modal-content">
+        <!-- Rendered by NutriApp.openRecipeModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Add Food to Meal Planner Modal -->
+  <div class="modal-overlay" id="add-meal-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Food to Meal Plan</h3>
+        <button class="modal-close-btn" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Select from Nutrition Database</label>
+          <select id="add-meal-food-select" class="form-select"></select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+          <button class="btn btn-primary" onclick="NutriApp.submitAddMealFood()">
+            <i class="fa-solid fa-check"></i> Add to Plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Add Food Diary Entry Modal -->
+  <div class="modal-overlay" id="add-diary-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Log Today's Food Entry</h3>
+        <button class="modal-close-btn" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="add-diary-form">
+          <div class="form-group">
+            <label class="form-label">Quick Auto-Fill (Optional)</label>
+            <select id="diary-quick-food-select" class="form-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Meal Slot</label>
+            <select id="diary-meal-type" class="form-select">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch" selected>Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snacks">Healthy Snacks</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Food Item Name</label>
+            <input type="text" id="diary-food-name" class="form-input" placeholder="e.g. Grilled Chicken Salad" required />
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label class="form-label">Calories (kcal)</label>
+              <input type="number" id="diary-calories" class="form-input" value="250" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Protein (g)</label>
+              <input type="number" id="diary-protein" class="form-input" value="25" step="0.1" required />
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label class="form-label">Carbs (g)</label>
+              <input type="number" id="diary-carbs" class="form-input" value="15" step="0.1" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fat (g)</label>
+              <input type="number" id="diary-fat" class="form-input" value="8" step="0.1" required />
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-check"></i> Save Entry
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. User Profile Modal -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">User Account & Profile</h3>
+        <button class="modal-close-btn" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="profile-modal-content">
+        <!-- Rendered by NutriApp.openProfileModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Demo Login & Auth Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Sign In to NutriLife</h3>
+        <button class="modal-close-btn" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+          Select a demo persona to test NutriLife with pre-configured fitness goals, meal plans, and macro tracking:
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem;">
+          <button class="btn btn-primary" onclick="NutriApp.closeModal('auth-modal'); NutriApp.navigateTo('login');" style="width: 100%;">
+            <i class="fa-solid fa-mobile-screen-button"></i> Sign In with Mobile &amp; Password
+          </button>
+
+          <button class="btn btn-secondary" data-demo-user="standard" style="justify-content: flex-start; padding: 0.85rem 1.25rem;">
+            <i class="fa-solid fa-user-astronaut" style="color: var(--primary); font-size: 1.2rem;"></i>
+            <div style="text-align: left; margin-left: 0.5rem;">
+              <b>Alex Johnson (Weight Loss Focus)</b>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Target: 1,700 kcal • 128g Protein</div>
+            </div>
+          </button>
+
+          <button class="btn btn-secondary" data-demo-user="athlete" style="justify-content: flex-start; padding: 0.85rem 1.25rem;">
+            <i class="fa-solid fa-dumbbell" style="color: var(--secondary); font-size: 1.2rem;"></i>
+            <div style="text-align: left; margin-left: 0.5rem;">
+              <b>David Kim (Athletic Muscle Building)</b>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Target: 2,600 kcal • 185g Protein</div>
+            </div>
+          </button>
+
+          <button class="btn btn-secondary" data-demo-user="wellness" style="justify-content: flex-start; padding: 0.85rem 1.25rem;">
+            <i class="fa-solid fa-spa" style="color: var(--accent-purple); font-size: 1.2rem;"></i>
+            <div style="text-align: left; margin-left: 0.5rem;">
+              <b>Maya Lin (Holistic Longevity & Maintenance)</b>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Target: 2,000 kcal • Balanced 50% Carbs</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- =========================================================================
+       Professional Footer
+       ========================================================================= -->
+  <footer class="app-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Col -->
+        <div class="footer-brand-col">
+          <div class="nav-brand">
+            <div class="brand-icon">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <span>Nutri<span class="brand-accent">Life</span></span>
+          </div>
+          <p>
+            The comprehensive nutrition and healthy eating platform helping thousands of individuals understand micronutrients, achieve healthy weights, and sustain vitality.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" class="social-link-btn" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-link-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="social-link-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h5>Platform Tools</h5>
+          <ul class="footer-links-list">
+            <li><a href="#" data-view-target="foods">Food Catalog</a></li>
+            <li><a href="#" data-view-target="nutrition-facts">Nutrition Facts Label</a></li>
+            <li><a href="#" data-view-target="calculator">Calorie & Macro Calculator</a></li>
+            <li><a href="#" data-view-target="meal-planner">Weekly Meal Planner</a></li>
+            <li><a href="#" data-view-target="compare">Food Comparison Tool</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-col">
+          <h5>Food Categories</h5>
+          <ul class="footer-links-list">
+            <li><a href="#" data-view-target="foods" data-food-cat="fruits">Fruits & Berries</a></li>
+            <li><a href="#" data-view-target="foods" data-food-cat="vegetables">Cruciferous Vegetables</a></li>
+            <li><a href="#" data-view-target="foods" data-food-cat="protein">High-Protein Sources</a></li>
+            <li><a href="#" data-view-target="foods" data-food-cat="grains">Whole Grains & Seeds</a></li>
+            <li><a href="#" data-view-target="foods" data-food-cat="drinks">Healthy Drinks</a></li>
+          </ul>
+        </div>
+
+        <!-- Company & Legal -->
+        <div class="footer-col">
+          <h5>Company & Support</h5>
+          <ul class="footer-links-list">
+            <li><a href="#" data-view-target="login">Login / Register</a></li>
+            <li><a href="#" data-view-target="about">About NutriLife</a></li>
+            <li><a href="#" data-view-target="contact">Contact Nutritionists</a></li>
+            <li><a href="#" data-view-target="about">Science Methodology</a></li>
+            <li><a href="#" data-view-target="about">Privacy & Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 NutriLife Health & Nutrition Platform. All rights reserved.</div>
+        <div>Engineered with HTML5, CSS3, ES6+ JavaScript & Chart.js</div>
+      </div>
+      <p class="disclaimer-note">
+        <b>Medical Disclaimer:</b> The content provided on NutriLife is intended solely for educational and informational purposes. It does not substitute for clinical medical diagnosis, personalized physician treatment, or certified nutrition therapy. Always consult a licensed medical provider before making major dietary adjustments.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
